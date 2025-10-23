@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Numerics;
 
 namespace ByteSizeLib
 {
@@ -9,7 +11,7 @@ namespace ByteSizeLib
     /// binary values (KibiByte).
     /// </summary>
     [TypeConverter(typeof(ByteSizeTypeConverter))]
-    public partial struct ByteSize : IComparable<ByteSize>, IEquatable<ByteSize>, IFormattable
+    public partial struct ByteSize : INumber<ByteSize>
     {
         /// <summary>Minimum number of allowed bits in an instance.</summary>
         public static readonly ByteSize MinValue = ByteSize.FromBits(long.MinValue);
@@ -215,6 +217,11 @@ namespace ByteSizeLib
             return this.ToString("0.##", CultureInfo.CurrentCulture);
         }
 
+        public int CompareTo(object? obj)
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Converts the value of the current object to a decimal byte string.
         /// The prefix symbol (bit, byte, kilo, mega, etc.) used is the
@@ -240,6 +247,11 @@ namespace ByteSizeLib
         public string ToString(string? format, IFormatProvider? provider)
         {
             return this.ToString(format, provider, useBinaryByte: false);
+        }
+
+        public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -312,6 +324,16 @@ namespace ByteSizeLib
                     this.LargestWholeNumberDecimalValue.ToString(format, provider), 
                     this.LargestWholeNumberDecimalSymbol),
             };
+        }
+
+        public static ByteSize operator %(ByteSize left, ByteSize right)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static ByteSize operator +(ByteSize value)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -545,6 +567,126 @@ namespace ByteSizeLib
             return Parse(s, NumberStyles.Float | NumberStyles.AllowThousands, formatProvider);
         }
 
+        public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out ByteSize result)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <inheritdoc />
+        public static ByteSize Abs(ByteSize value) => FromBytes(Math.Abs(value.Bytes));
+
+        /// <inheritdoc />
+        public static bool IsCanonical(ByteSize value)
+        {
+            return FromBytes(Math.IsCanonical(value.Bytes));
+        }
+
+        /// <inheritdoc />
+        public static bool IsComplexNumber(ByteSize value)
+        {
+            return FromBytes(Math.IsComplexNumber(value.Bytes));
+        }
+
+        public static bool IsEvenInteger(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsFinite(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsImaginaryNumber(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsInfinity(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsInteger(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsNaN(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsNegative(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsNegativeInfinity(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsNormal(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsOddInteger(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsPositive(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsPositiveInfinity(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsRealNumber(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsSubnormal(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsZero(ByteSize value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static ByteSize MaxMagnitude(ByteSize x, ByteSize y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static ByteSize MaxMagnitudeNumber(ByteSize x, ByteSize y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static ByteSize MinMagnitude(ByteSize x, ByteSize y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static ByteSize MinMagnitudeNumber(ByteSize x, ByteSize y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static ByteSize Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Converts the string representation of a binary or decimal byte to its <see cref="ByteSize" /> equivalent.
         /// </summary>
@@ -642,6 +784,36 @@ namespace ByteSizeLib
             }
         }
 
+        public static bool TryConvertFromChecked<TOther>(TOther value, out ByteSize result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertFromSaturating<TOther>(TOther value, out ByteSize result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertFromTruncating<TOther>(TOther value, out ByteSize result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertToChecked<TOther>(ByteSize value, [MaybeNullWhen(false)] out TOther result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertToSaturating<TOther>(ByteSize value, [MaybeNullWhen(false)] out TOther result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertToTruncating<TOther>(ByteSize value, [MaybeNullWhen(false)] out TOther result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Converts the string representation of a binary or decimal byte to its <see cref="ByteSize" /> equivalent.
         /// Return value indicates success or failure of the parsing.
@@ -660,6 +832,11 @@ namespace ByteSizeLib
                 result = new ByteSize();
                 return false;
             }
+        }
+
+        public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider, out ByteSize result)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -683,5 +860,22 @@ namespace ByteSizeLib
                 return false;
             }
         }
+
+        public static ByteSize One { get; }
+        public static int Radix { get; }
+        public static ByteSize Zero { get; }
+
+        public static ByteSize Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out ByteSize result)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static ByteSize AdditiveIdentity { get; }
+        public static ByteSize MultiplicativeIdentity { get; }
     }
 }
